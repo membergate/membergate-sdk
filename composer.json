@@ -1,0 +1,32 @@
+{
+    "name": "membergate/membergate-api",
+    "description": "Client for the Membergate API: signed requests, every API method, hosted sign-in helpers.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/membergate/membergate-sdk",
+    "support": {
+        "docs": "https://www.membergate.com/api/docs/",
+        "issues": "https://github.com/membergate/membergate-sdk/issues",
+        "source": "https://github.com/membergate/membergate-sdk"
+    },
+    "authors": [
+        {
+            "name": "Membergate Limited",
+            "homepage": "https://www.membergate.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-hash": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Membergate\\Api\\": "php/src/"
+        }
+    },
+    "scripts": {
+        "test": "php php/tests/run.php"
+    }
+}

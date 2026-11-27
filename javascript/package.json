@@ -1,0 +1,49 @@
+{
+  "name": "@membergate/api",
+  "version": "1.0.0",
+  "description": "Membergate API client: signed calls to a Membergate site's API, with TypeScript types.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./signing": {
+      "types": "./src/signing.d.ts",
+      "default": "./src/signing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/signing.test.js test/client.test.js test/types.test.js",
+    "test:live": "node test/live_test.mjs"
+  },
+  "keywords": [
+    "membergate",
+    "api",
+    "membership",
+    "hmac"
+  ],
+  "license": "MIT",
+  "author": "Membergate Limited",
+  "homepage": "https://github.com/membergate/membergate-sdk/tree/main/javascript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/membergate/membergate-sdk.git",
+    "directory": "javascript"
+  },
+  "bugs": {
+    "url": "https://github.com/membergate/membergate-sdk/issues"
+  }
+}

@@ -1,0 +1,1174 @@
+{
+  "title": "Membergate API",
+  "about": "The Membergate API: every method an app key can call, with its arguments. Each SDK's methods are generated from this file.",
+  "version": "2026.11.27",
+  "endpoint": "/api/request.cfm",
+  "components": {
+    "api": {
+      "description": "Checking your keys.",
+      "methods": {
+        "validateAPI": {
+          "http": "GET",
+          "summary": "Checks the key pair and the signature. Answers 200 with no data when both are right.",
+          "docs": "https://www.membergate.com/api/docs/#api-validateapi",
+          "args": []
+        }
+      }
+    },
+    "member": {
+      "description": "Members: look up, add and change members, sign them in, and app notifications.",
+      "methods": {
+        "getMemberByMemberNumber": {
+          "http": "GET",
+          "summary": "The GetMemberByMemberNumber method is used to retrieve the UUID of a Member",
+          "docs": "https://www.membergate.com/api/docs/#member-getmemberbymembernumber",
+          "args": [
+            {
+              "name": "member_number",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The Member Number of the User in the Database"
+            }
+          ]
+        },
+        "getMemberByMemberUUID": {
+          "http": "GET",
+          "summary": "Looks up a member by their UUID.",
+          "docs": "https://www.membergate.com/api/docs/#member-getmemberbymemberuuid",
+          "args": [
+            {
+              "name": "memberuuid",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The UUID of the Member in the Database"
+            }
+          ]
+        },
+        "getNotifications": {
+          "http": "GET",
+          "summary": "A page of a member's app notifications.",
+          "docs": "https://www.membergate.com/api/docs/#member-getnotifications",
+          "args": [
+            {
+              "name": "member_number",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The Member Number of the User in the Database"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The required page of notifications"
+            }
+          ]
+        },
+        "validateMemberLogin": {
+          "http": "POST",
+          "summary": "The ValidateMemberLogin method is used to determine whether or not a member is able to log in to the site - ie they are currently active on the site.",
+          "docs": "https://www.membergate.com/api/docs/#member-validatememberlogin",
+          "args": [
+            {
+              "name": "userid",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Username of the Member in the Database"
+            },
+            {
+              "name": "password",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "Password of the Member"
+            },
+            {
+              "name": "recordLogin",
+              "in": "body",
+              "required": false,
+              "type": "boolean",
+              "description": "TRUE/FALSE - record the sign-in in the member's history (default TRUE)"
+            }
+          ]
+        },
+        "validateMemberToken": {
+          "http": "POST",
+          "summary": "The ValidateMemberToken method is used to validate a Single Sign-On Token on the site.",
+          "docs": "https://www.membergate.com/api/docs/#member-validatemembertoken",
+          "args": [
+            {
+              "name": "member_number",
+              "in": "body",
+              "required": true,
+              "type": "integer",
+              "description": "The Member Number of the User in the Database"
+            },
+            {
+              "name": "userid",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Username of the Member in the Database"
+            },
+            {
+              "name": "token",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The token returned by the most recent ValidateMemberLogin or ValidateMemberToken response"
+            },
+            {
+              "name": "recordLogin",
+              "in": "body",
+              "required": false,
+              "type": "boolean",
+              "description": "TRUE/FALSE - record the sign-in in the member's history (default TRUE)"
+            }
+          ]
+        },
+        "signInManagedMember": {
+          "http": "POST",
+          "summary": "The SignInManagedMember method signs in a member your app manages, without their password. Use it when your integration creates members with AddEditMember and signs them in for them, so the member never needs to know a password. It answers exactly as ValidateMemberLogin does, with the same member data and token.",
+          "docs": "https://www.membergate.com/api/docs/#member-signinmanagedmember",
+          "args": [
+            {
+              "name": "member_number",
+              "in": "body",
+              "required": true,
+              "type": "integer",
+              "description": "The member's number, as returned by AddEditMember"
+            },
+            {
+              "name": "recordLogin",
+              "in": "body",
+              "required": false,
+              "type": "boolean",
+              "description": "TRUE/FALSE - record the sign-in in the member's history (default TRUE)"
+            }
+          ]
+        },
+        "exchangeSignInCode": {
+          "http": "POST",
+          "summary": "Hosted sign-in lets your app sign a member in without ever handling their password. The member signs in on this site, by any method the site offers (password, passkey, two-step), and is sent back to your app with a one-time code. Your app's server swaps the code with ExchangeSignInCode for the same member data and token that ValidateMemberLogin gives.",
+          "docs": "https://www.membergate.com/api/docs/#member-exchangesignincode",
+          "args": [
+            {
+              "name": "code",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The code the member brought back to your return address"
+            },
+            {
+              "name": "code_verifier",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "Required if you sent a code_challenge: the code_verifier it was made from"
+            },
+            {
+              "name": "return_url",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The return address the code was sent to"
+            },
+            {
+              "name": "recordLogin",
+              "in": "body",
+              "required": false,
+              "type": "boolean",
+              "description": "TRUE/FALSE - record the sign-in in the member's history (default TRUE)"
+            }
+          ]
+        },
+        "createSignInLink": {
+          "http": "POST",
+          "summary": "The CreateSignInLink method gives your app a single-use link that signs a member in to the website and opens a page in the members' area. Use it when your platform sends members to this site - to open a course, say. Call it from your server each time the member launches, and send their browser straight to the signInURL it returns.",
+          "docs": "https://www.membergate.com/api/docs/#member-createsigninlink",
+          "args": [
+            {
+              "name": "member_number",
+              "in": "body",
+              "required": false,
+              "type": "integer",
+              "description": "The member's number, as returned by AddEditMember"
+            },
+            {
+              "name": "memberuuid",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The member's memberuuid, as returned by AddEditMember - used when Member_Number is not sent"
+            },
+            {
+              "name": "destination",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The page to open once the member is signed in: a page in the members' area, as a path (/members/lms/index.cfm) or a full address on this site. Leave it out for the member's usual home page."
+            }
+          ],
+          "oneOf": [
+            [
+              "member_number",
+              "memberuuid"
+            ]
+          ]
+        },
+        "passwordReset": {
+          "http": "POST",
+          "summary": "The PasswordReset method is used to generate a Password Reset message on the site, allowing a user to reset their password",
+          "docs": "https://www.membergate.com/api/docs/#member-passwordreset",
+          "args": [
+            {
+              "name": "email",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Email Address associated with the Member in the Database"
+            }
+          ]
+        },
+        "saveDeviceToken": {
+          "http": "POST",
+          "summary": "The SaveDeviceToken method is used to save the Device Token of the member's device when they log in to an Mobile App",
+          "docs": "https://www.membergate.com/api/docs/#member-savedevicetoken",
+          "args": [
+            {
+              "name": "member_number",
+              "in": "body",
+              "required": true,
+              "type": "integer",
+              "description": "The Member Number of the User in the Database"
+            },
+            {
+              "name": "deviceToken",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Token associated with the User's Mobile Device"
+            }
+          ]
+        },
+        "deleteNotification": {
+          "http": "POST",
+          "summary": "The DeleteNotification method is used to delete a Notification from a Member",
+          "docs": "https://www.membergate.com/api/docs/#member-deletenotification",
+          "args": [
+            {
+              "name": "member_number",
+              "in": "body",
+              "required": true,
+              "type": "integer",
+              "description": "The Member Number of the User in the Database"
+            },
+            {
+              "name": "notificationid",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The ID of the notification to be deleted"
+            }
+          ]
+        },
+        "addEditMember": {
+          "http": "POST",
+          "summary": "The AddEditMember method adds a member to the site, on a plan you name, and returns their details and a token as ValidateMemberLogin does.",
+          "docs": "https://www.membergate.com/api/docs/#member-addeditmember",
+          "args": [
+            {
+              "name": "first_name",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The First Name of the Member"
+            },
+            {
+              "name": "last_name",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Last Name of the Member"
+            },
+            {
+              "name": "userid",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Username of the Member"
+            },
+            {
+              "name": "email",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Email Address of the Member"
+            },
+            {
+              "name": "account_type",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Plan Number of the Member Plan being Joined"
+            },
+            {
+              "name": "password",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The Password for the Member"
+            },
+            {
+              "name": "company",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Company of the Member"
+            },
+            {
+              "name": "member_job_title",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Job Title of the Member"
+            },
+            {
+              "name": "address",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Address of the Member"
+            },
+            {
+              "name": "address2",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Second Line of the Address of the Member"
+            },
+            {
+              "name": "city",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The City of the Member"
+            },
+            {
+              "name": "province",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Province of Non-US/Canada Members"
+            },
+            {
+              "name": "state",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The State of the Member"
+            },
+            {
+              "name": "postal_code",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Zip/Postal Code of the Member"
+            },
+            {
+              "name": "country",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Country of the Member"
+            },
+            {
+              "name": "work_phone",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "Phone number"
+            },
+            {
+              "name": "renew",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "\"y\" renews an existing member found by userid and email. Needs the member's own password, or an app that manages the member."
+            }
+          ]
+        },
+        "updateMemberEmail": {
+          "http": "PATCH",
+          "summary": "The UpdateMemberEmail method is used to update the email address of a member",
+          "docs": "https://www.membergate.com/api/docs/#member-updatememberemail",
+          "args": [
+            {
+              "name": "memberuuid",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The UUID of the Member"
+            },
+            {
+              "name": "email",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The New Email Address for the Member"
+            }
+          ]
+        },
+        "updateMemberUserID": {
+          "http": "PATCH",
+          "summary": "The UpdateMemberUserID method is used to update the username of a member",
+          "docs": "https://www.membergate.com/api/docs/#member-updatememberuserid",
+          "args": [
+            {
+              "name": "memberuuid",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The UUID of the Member"
+            },
+            {
+              "name": "userid",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The New Ussername for the Member"
+            }
+          ]
+        },
+        "updateMember": {
+          "http": "PATCH",
+          "summary": "The UpdateMember method is used to update the account details of a member",
+          "docs": "https://www.membergate.com/api/docs/#member-updatemember",
+          "args": [
+            {
+              "name": "memberuuid",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The UUID of the Member"
+            },
+            {
+              "name": "first_name",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The First Name of the Member"
+            },
+            {
+              "name": "last_name",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Last Name of the Member"
+            },
+            {
+              "name": "email",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The New Email Address for the Member"
+            },
+            {
+              "name": "userid",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The New Ussername for the Member"
+            },
+            {
+              "name": "company",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Company for the Member"
+            },
+            {
+              "name": "member_job_title",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Member Job Title for the Member"
+            },
+            {
+              "name": "address",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The First Line of the Address for the Member"
+            },
+            {
+              "name": "address2",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Second Line of the Address for the Member"
+            },
+            {
+              "name": "city",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The City for the Member"
+            },
+            {
+              "name": "state",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The State for the Member"
+            },
+            {
+              "name": "province",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Province for the Member"
+            },
+            {
+              "name": "postal_code",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Postal Code for the Member"
+            },
+            {
+              "name": "country",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Country for the Member"
+            },
+            {
+              "name": "work_phone",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "The Phone Number for the Member"
+            }
+          ]
+        }
+      }
+    },
+    "content": {
+      "description": "The site's content pages.",
+      "methods": {
+        "getContent": {
+          "http": "GET",
+          "summary": "The GetContent method is used to retrieve a content page record from the database.",
+          "docs": "https://www.membergate.com/api/docs/#contents-getcontent",
+          "args": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The Page Number of the Content Page being retrieved"
+            },
+            {
+              "name": "department",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The Department Number of the Department from which Content is being retrieved"
+            },
+            {
+              "name": "contentType",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The Area of the Site the Content is being retrieved from"
+            },
+            {
+              "name": "searchQuery",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The Search Query used to search for Content"
+            }
+          ]
+        }
+      }
+    },
+    "cfmbb": {
+      "description": "The forum: forums, threads and messages, read and posted as a member.",
+      "methods": {
+        "getForums": {
+          "http": "GET",
+          "summary": "The forums the site has, with thread and message counts.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-getforums",
+          "args": []
+        },
+        "getThreads": {
+          "http": "GET",
+          "summary": "The GetThreads method is used to retrieve a list of threads in a forum from the database.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-getthreads",
+          "args": [
+            {
+              "name": "forumID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The ID of the Forum the Threads are being retrieved from"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "THe page number of the threads being retrieved"
+            },
+            {
+              "name": "memberUUID",
+              "in": "query",
+              "required": false,
+              "type": "string",
+              "description": "A member, to mark which threads they have read"
+            }
+          ]
+        },
+        "getMessages": {
+          "http": "GET",
+          "summary": "The GetMessages method is used to retrieve a list of messages in a thread from the database.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-getmessages",
+          "args": [
+            {
+              "name": "forumID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The forum the thread is in"
+            },
+            {
+              "name": "threadID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The thread to read"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The page of messages, from 1 (25 to a page)"
+            }
+          ]
+        },
+        "postMessage": {
+          "http": "POST",
+          "summary": "Replies to a thread as a member.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member posting"
+            },
+            {
+              "name": "forumID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The forum the thread is in"
+            },
+            {
+              "name": "threadID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The thread to reply to"
+            },
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The message (HTML, held to the forum's rules)"
+            },
+            {
+              "name": "title",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "A title for the message"
+            }
+          ],
+          "notes": "Attachments: upload each file with uploadAttachment first, then send attachment_1 .. attachment_5 (the original filename) with attachment_1_file .. attachment_5_file (the name uploadAttachment returned)."
+        },
+        "createThread": {
+          "http": "POST",
+          "summary": "Starts a thread in a forum as a member.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member posting"
+            },
+            {
+              "name": "forumID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The forum to start the thread in"
+            },
+            {
+              "name": "title",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The thread title"
+            },
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The first message (HTML, held to the forum's rules)"
+            }
+          ],
+          "notes": "Attachments work as for postMessage."
+        },
+        "uploadAttachment": {
+          "http": "POST",
+          "summary": "Uploads a file for a forum message. Returns the stored file name to send with postMessage or createThread.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member uploading"
+            },
+            {
+              "name": "data",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The file, base64 encoded"
+            },
+            {
+              "name": "filename",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The original file name (jpg, jpeg, png, gif, webp, pdf, doc, docx or zip)"
+            }
+          ]
+        },
+        "markThreadRead": {
+          "http": "POST",
+          "summary": "Marks a thread read for a member.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "threadID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The thread"
+            }
+          ]
+        },
+        "deleteMessage": {
+          "http": "POST",
+          "summary": "Deletes a member's own message.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member who posted it"
+            },
+            {
+              "name": "messageID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The message"
+            }
+          ]
+        },
+        "deleteThread": {
+          "http": "POST",
+          "summary": "Deletes a thread the member started.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member who started it"
+            },
+            {
+              "name": "threadID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The thread"
+            }
+          ]
+        },
+        "editMessage": {
+          "http": "PATCH",
+          "summary": "Edits a member's own message.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member who posted it"
+            },
+            {
+              "name": "messageID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The message"
+            },
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The new message"
+            },
+            {
+              "name": "title",
+              "in": "body",
+              "required": false,
+              "type": "string",
+              "description": "A new title"
+            }
+          ]
+        }
+      }
+    },
+    "lms": {
+      "description": "Courses, lessons and quizzes, for a member.",
+      "methods": {
+        "getSettings": {
+          "http": "GET",
+          "summary": "The site's names for the LMS's parts (course, lesson, quiz...), which each site can rename.",
+          "args": []
+        },
+        "getCourses": {
+          "http": "GET",
+          "summary": "Courses for a member.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "filter",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "\"mine\" for the courses the member is taking, otherwise every course they can see"
+            }
+          ]
+        },
+        "getCourse": {
+          "http": "GET",
+          "summary": "A course's outline, in sections, with the member's progress against each lesson.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "courseID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The course"
+            },
+            {
+              "name": "start",
+              "in": "query",
+              "required": true,
+              "type": "boolean",
+              "description": "TRUE to enroll the member if they have not started it"
+            }
+          ]
+        },
+        "getQuiz": {
+          "http": "GET",
+          "summary": "A quiz with its questions and answers, and the member's attempt in progress. Correct answers are never sent.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "courseID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The course"
+            },
+            {
+              "name": "lessonID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The lesson"
+            },
+            {
+              "name": "quizID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The quiz"
+            }
+          ]
+        },
+        "completeLesson": {
+          "http": "POST",
+          "summary": "Marks a lesson complete for a member.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "courseID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The course"
+            },
+            {
+              "name": "lessonID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The lesson"
+            }
+          ]
+        },
+        "answerQuiz": {
+          "http": "POST",
+          "summary": "Answers one or more quiz questions and returns the graded attempt.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "courseID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The course"
+            },
+            {
+              "name": "lessonID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The lesson"
+            },
+            {
+              "name": "quizID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The quiz"
+            },
+            {
+              "name": "answers",
+              "in": "body",
+              "required": true,
+              "type": "json",
+              "description": "An array of answers: {questionNumber, questionId} with one of value, answerIds (array) or matrix (object of row id -> answer). Sent as a JSON string."
+            },
+            {
+              "name": "complete",
+              "in": "body",
+              "required": false,
+              "type": "boolean",
+              "description": "TRUE to finish the attempt"
+            }
+          ],
+          "notes": "Needs a site on the 2027 update: older sites only take answers as a raw array, which cannot be signed reliably."
+        },
+        "retakeQuiz": {
+          "http": "POST",
+          "summary": "Archives the member's attempt and starts a new one.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "courseID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The course"
+            },
+            {
+              "name": "lessonID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The lesson"
+            },
+            {
+              "name": "quizID",
+              "in": "body",
+              "required": true,
+              "type": "string",
+              "description": "The quiz"
+            }
+          ]
+        }
+      }
+    },
+    "app": {
+      "description": "The site's app menu and department listings, for a member.",
+      "methods": {
+        "getAppNav": {
+          "http": "GET",
+          "summary": "The site's app menu, filtered for the member.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            }
+          ]
+        },
+        "getDepartmentContent": {
+          "http": "GET",
+          "summary": "A page of a department's articles, as the site's own department page shows them.",
+          "args": [
+            {
+              "name": "memberUUID",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The member"
+            },
+            {
+              "name": "department",
+              "in": "query",
+              "required": true,
+              "type": "string",
+              "description": "The department"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The page, from 1"
+            }
+          ]
+        }
+      }
+    },
+    "bettyai": {
+      "description": "Content, downloads, videos and courses, a page at a time, for the Betty AI assistant.",
+      "methods": {
+        "getContent": {
+          "http": "GET",
+          "summary": "The GetContent method is used to retrieve a feed of content that BettyAI can use to index the site.",
+          "docs": "https://www.membergate.com/api/docs/#bettyai-getcontent",
+          "args": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The page number of the feed of content"
+            }
+          ]
+        },
+        "getDownloads": {
+          "http": "GET",
+          "summary": "The GetDownloads method is used to retrieve a feed of downloads that BettyAI can use to index the site.",
+          "docs": "https://www.membergate.com/api/docs/#bettyai-getdownloads",
+          "args": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The page number of the feed of downloads"
+            }
+          ]
+        },
+        "getVideos": {
+          "http": "GET",
+          "summary": "The GetVideos method is used to retrieve a feed of videos that BettyAI can use to index the site, including the Transcripts if available.",
+          "docs": "https://www.membergate.com/api/docs/#bettyai-getvideos",
+          "args": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The page number of the feed of videos"
+            }
+          ]
+        },
+        "getLMS": {
+          "http": "GET",
+          "summary": "The GetLMS method is used to retrieve a feed of the LMS Courses and Lessons that BettyAI can use to index the LMS.",
+          "docs": "https://www.membergate.com/api/docs/#bettyai-getlms",
+          "args": [
+            {
+              "name": "page",
+              "in": "query",
+              "required": true,
+              "type": "integer",
+              "description": "The page number of the feed of videos"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

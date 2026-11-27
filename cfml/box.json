@@ -1,0 +1,45 @@
+{
+    "name": "Membergate API",
+    "slug": "membergate-api",
+    "version": "1.0.0",
+    "type": "modules",
+    "packageDirectory": "membergate",
+    "shortDescription": "Client for the Membergate API: signed requests, every API method, hosted sign-in helpers.",
+    "description": "A ColdFusion (CFML) client for the Membergate API. It signs every request with HMAC-SHA256, has a method for each API call (generated from the API description), and helps with hosted sign-in (PKCE). No dependencies; Adobe ColdFusion 2021+ and Lucee 5.4+.",
+    "author": "Membergate Limited",
+    "homepage": "https://www.membergate.com",
+    "documentation": "https://www.membergate.com/api/docs/",
+    "keywords": [
+        "membergate",
+        "api",
+        "membership",
+        "sdk",
+        "hmac"
+    ],
+    "license": [
+        {
+            "type": "MIT"
+        }
+    ],
+    "engines": [
+        {
+            "type": "adobe",
+            "version": ">=2021.0.0"
+        },
+        {
+            "type": "lucee",
+            "version": ">=5.4.0"
+        }
+    ],
+    "dependencies": {},
+    "devDependencies": {},
+    "ignore": [
+        "tests/runconfig.cfm"
+    ],
+    "repository": {
+        "type": "git",
+        "URL": "https://github.com/membergate/membergate-sdk"
+    },
+    "bugs": "https://github.com/membergate/membergate-sdk/issues",
+    "projectURL": "https://github.com/membergate/membergate-sdk/tree/main/cfml"
+}

@@ -1,0 +1,391 @@
+{
+  "about": "Signing cases worked out by the server (SDK/tools/make_vectors.py). Every SDK must produce each expected value from its input.",
+  "rules": "See python/src/membergate_api/signing.py and README.md \"How a request is signed\".",
+  "vectors": [
+    {
+      "name": "get, no arguments",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "GET",
+        "component": "api",
+        "api_method": "validateAPI",
+        "query": {},
+        "body": {},
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {},
+        "body_wire": {},
+        "query_string": "",
+        "body_json": "",
+        "canonical_query": "{}",
+        "canonical_body": "{}",
+        "signing_key": "71314866BAEA3B296FE0DAC0F8485D57AC037C0D6317ECBE11A10ECF53BDC07B",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nGET\napi\nvalidateAPI\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A",
+        "signature": "D37235517A351C59222960D695A528586C165825EC6B69897CA9813CCF4DC6C8"
+      }
+    },
+    {
+      "name": "get, simple arguments",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "GET",
+        "component": "cfmbb",
+        "api_method": "getThreads",
+        "query": {
+          "forumID": 12,
+          "page": 1
+        },
+        "body": {},
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {
+          "forumID": "12",
+          "page": "1"
+        },
+        "body_wire": {},
+        "query_string": "forumID=12&page=1",
+        "body_json": "",
+        "canonical_query": "{\"forumID\":\"12\",\"page\":\"1\"}",
+        "canonical_body": "{}",
+        "signing_key": "1ED25648AF001D018BD9E6AF2E01D99896A820FC4CFFB33426E5DFBA63E250EA",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nGET\ncfmbb\ngetThreads\n9DF72721EABDFFD0B2A97C4BED1660D037EEED46A0E433440CBF8BEB820F8469\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A",
+        "signature": "853E15B0650A9573983A7178097A61ABB1F8D0F1432160FA110950BE36116A58"
+      }
+    },
+    {
+      "name": "get, values that need encoding",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "GET",
+        "component": "content",
+        "api_method": "getContent",
+        "query": {
+          "page": 2,
+          "department": "News & Events",
+          "contentType": "a=b/c?d",
+          "searchQuery": "caf\u00e9 50% \"off\" +more"
+        },
+        "body": {},
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {
+          "page": "2",
+          "department": "News & Events",
+          "contentType": "a=b/c?d",
+          "searchQuery": "caf\u00e9 50% \"off\" +more"
+        },
+        "body_wire": {},
+        "query_string": "contentType=a%3Db%2Fc%3Fd&department=News%20%26%20Events&page=2&searchQuery=caf%C3%A9%2050%25%20%22off%22%20%2Bmore",
+        "body_json": "",
+        "canonical_query": "{\"contentType\":\"a%3Db%2Fc%3Fd\",\"department\":\"News%20%26%20Events\",\"page\":\"2\",\"searchQuery\":\"caf%C3%A9%2050%25%20%22off%22%20%2Bmore\"}",
+        "canonical_body": "{}",
+        "signing_key": "3DC8B9E064E98E7F9B8D059FCCC24BE8135B6F90AB18DF70BBF39515D398542B",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nGET\ncontent\ngetContent\n7676F6970424C4270644524ACA844D072204187763B2C55680A675EA28A5A5B0\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A",
+        "signature": "B9E59C82C510D2DE763208A8376E004F43DE667FDE77BBB434411CE3B7AB5C91"
+      }
+    },
+    {
+      "name": "get, names sorted ignoring case",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "GET",
+        "component": "lms",
+        "api_method": "getCourse",
+        "query": {
+          "start": true,
+          "memberUUID": "E0107B75-5056-A81C-E350DAECD40B48B1",
+          "courseID": "7",
+          "a_b": "1",
+          "a-b": "2",
+          "a.b": "3",
+          "A1": "4",
+          "_x": "5",
+          "Zed": "6"
+        },
+        "body": {},
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {
+          "start": "true",
+          "memberUUID": "E0107B75-5056-A81C-E350DAECD40B48B1",
+          "courseID": "7",
+          "a_b": "1",
+          "a-b": "2",
+          "a.b": "3",
+          "A1": "4",
+          "_x": "5",
+          "Zed": "6"
+        },
+        "body_wire": {},
+        "query_string": "_x=5&a-b=2&a.b=3&A1=4&a_b=1&courseID=7&memberUUID=E0107B75-5056-A81C-E350DAECD40B48B1&start=true&Zed=6",
+        "body_json": "",
+        "canonical_query": "{\"_x\":\"5\",\"a-b\":\"2\",\"a.b\":\"3\",\"A1\":\"4\",\"a_b\":\"1\",\"courseID\":\"7\",\"memberUUID\":\"E0107B75-5056-A81C-E350DAECD40B48B1\",\"start\":\"true\",\"Zed\":\"6\"}",
+        "canonical_body": "{}",
+        "signing_key": "AC6E27BC13446C4385101D62BD73115BFF3D38866AAA39F440697C08B8B2F180",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nGET\nlms\ngetCourse\n66455B482BE778923D0A53CC04884765D91BB276F02D8F2FD93C07CBCF4F094E\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A",
+        "signature": "C6B2BE1F86B222CB02EBF7CCD1D998AE978742FCBC9E4149BF89AC24AFA06C0A"
+      }
+    },
+    {
+      "name": "get, with the nonce",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "GET",
+        "component": "member",
+        "api_method": "getMemberByMemberNumber",
+        "query": {
+          "member_number": 1234
+        },
+        "body": {},
+        "nonce": "0123456789abcdef"
+      },
+      "expected": {
+        "query_wire": {
+          "member_number": "1234",
+          "mgnonce": "0123456789abcdef"
+        },
+        "body_wire": {},
+        "query_string": "member_number=1234&mgnonce=0123456789abcdef",
+        "body_json": "",
+        "canonical_query": "{\"member_number\":\"1234\",\"mgnonce\":\"0123456789abcdef\"}",
+        "canonical_body": "{}",
+        "signing_key": "51CB6B704D1199F0C308B1982B3361E2627AEA21E182676290F90D23A465D7B1",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nGET\nmember\ngetMemberByMemberNumber\n84761CBC225689FEE687B74ABEA36025109EAC3C0E66DA44575682BABEBA8036\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A",
+        "signature": "601F866440E8B15D68A1AFDA852DCF1481A630EAA19CB09A88FD3A5A76296905"
+      }
+    },
+    {
+      "name": "post, simple",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "POST",
+        "component": "member",
+        "api_method": "validateMemberLogin",
+        "query": {},
+        "body": {
+          "userid": "jdoe",
+          "password": "Pa55word!"
+        },
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {},
+        "body_wire": {
+          "userid": "jdoe",
+          "password": "Pa55word!"
+        },
+        "query_string": "",
+        "body_json": "{\"userid\":\"jdoe\",\"password\":\"Pa55word!\"}",
+        "canonical_query": "{}",
+        "canonical_body": "{\"password\":\"Pa55word!\",\"userid\":\"jdoe\"}",
+        "signing_key": "D8E8D942A968C46838FDFA025F98EB433872B8BA01EE0E1060A391CB7EB18699",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nPOST\nmember\nvalidateMemberLogin\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A\nFCF1A97452F68FAB6348A2E87C2801CB3A11E94996586500B2AFF3447F9E8DC9",
+        "signature": "0EFA5E37D89337AEB086F512152B2D9BDF06EC61DCA6D66A3CFAA65D7BF6BAF9"
+      }
+    },
+    {
+      "name": "post, empty body",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "POST",
+        "component": "member",
+        "api_method": "passwordReset",
+        "query": {},
+        "body": {},
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {},
+        "body_wire": {},
+        "query_string": "",
+        "body_json": "{}",
+        "canonical_query": "{}",
+        "canonical_body": "{}",
+        "signing_key": "FAF7B21FE804B63E74D4E0DB4178E098EECB789DD4C488DF9828FB13406CBFEC",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nPOST\nmember\npasswordReset\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A",
+        "signature": "63B58243BB8C713D019AC13D4CCBCDFE1C557B889EDC4295C2AED72478B6C05D"
+      }
+    },
+    {
+      "name": "post, values kept as sent",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "POST",
+        "component": "member",
+        "api_method": "validateMemberLogin",
+        "query": {},
+        "body": {
+          "userid": "j\"doe\\x",
+          "password": "line1\nline2\ttab",
+          "recordLogin": false,
+          "note": "\u00e9\u2713 \ud83d\ude00",
+          "num": 1.5,
+          "zero": 0,
+          "lead": "007",
+          "big": 12345678901234567890
+        },
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {},
+        "body_wire": {
+          "userid": "j\"doe\\x",
+          "password": "line1\nline2\ttab",
+          "recordLogin": "false",
+          "note": "\u00e9\u2713 \ud83d\ude00",
+          "num": "1.5",
+          "zero": "0",
+          "lead": "007",
+          "big": "12345678901234567890"
+        },
+        "query_string": "",
+        "body_json": "{\"userid\":\"j\\\"doe\\\\x\",\"password\":\"line1\\nline2\\ttab\",\"recordLogin\":\"false\",\"note\":\"\u00e9\u2713 \ud83d\ude00\",\"num\":\"1.5\",\"zero\":\"0\",\"lead\":\"007\",\"big\":\"12345678901234567890\"}",
+        "canonical_query": "{}",
+        "canonical_body": "{\"big\":\"12345678901234567890\",\"lead\":\"007\",\"note\":\"\u00e9\u2713 \ud83d\ude00\",\"num\":\"1.5\",\"password\":\"line1\nline2\ttab\",\"recordLogin\":\"false\",\"userid\":\"j\"doe\\x\",\"zero\":\"0\"}",
+        "signing_key": "D8E8D942A968C46838FDFA025F98EB433872B8BA01EE0E1060A391CB7EB18699",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nPOST\nmember\nvalidateMemberLogin\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A\n3C176223AF9B6D25CD9EC6B96560A448642EC85072E8219EC6299E8FC640B2A9",
+        "signature": "D557699DD572F1BAB4612BED35701A31E5C69718C5EBA9C71B1B3923FD0196C4"
+      }
+    },
+    {
+      "name": "post, a structured argument sent as JSON",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "POST",
+        "component": "lms",
+        "api_method": "answerQuiz",
+        "query": {},
+        "body": {
+          "memberUUID": "E0107B75-5056-A81C-E350DAECD40B48B1",
+          "courseID": "3",
+          "lessonID": "9",
+          "quizID": "4",
+          "complete": true,
+          "answers": [
+            {
+              "questionNumber": 1,
+              "questionId": "12",
+              "value": "a"
+            },
+            {
+              "questionNumber": 2,
+              "questionId": "13",
+              "answerIds": [
+                "5",
+                "6"
+              ]
+            },
+            {
+              "questionNumber": 3,
+              "questionId": "14",
+              "matrix": {
+                "row_2": "b",
+                "row_1": "a"
+              }
+            }
+          ]
+        },
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {},
+        "body_wire": {
+          "memberUUID": "E0107B75-5056-A81C-E350DAECD40B48B1",
+          "courseID": "3",
+          "lessonID": "9",
+          "quizID": "4",
+          "complete": "true",
+          "answers": "[{\"questionNumber\":1,\"questionId\":\"12\",\"value\":\"a\"},{\"questionNumber\":2,\"questionId\":\"13\",\"answerIds\":[\"5\",\"6\"]},{\"questionNumber\":3,\"questionId\":\"14\",\"matrix\":{\"row_2\":\"b\",\"row_1\":\"a\"}}]"
+        },
+        "query_string": "",
+        "body_json": "{\"memberUUID\":\"E0107B75-5056-A81C-E350DAECD40B48B1\",\"courseID\":\"3\",\"lessonID\":\"9\",\"quizID\":\"4\",\"complete\":\"true\",\"answers\":\"[{\\\"questionNumber\\\":1,\\\"questionId\\\":\\\"12\\\",\\\"value\\\":\\\"a\\\"},{\\\"questionNumber\\\":2,\\\"questionId\\\":\\\"13\\\",\\\"answerIds\\\":[\\\"5\\\",\\\"6\\\"]},{\\\"questionNumber\\\":3,\\\"questionId\\\":\\\"14\\\",\\\"matrix\\\":{\\\"row_2\\\":\\\"b\\\",\\\"row_1\\\":\\\"a\\\"}}]\"}",
+        "canonical_query": "{}",
+        "canonical_body": "{\"answers\":\"[{\"questionNumber\":1,\"questionId\":\"12\",\"value\":\"a\"},{\"questionNumber\":2,\"questionId\":\"13\",\"answerIds\":[\"5\",\"6\"]},{\"questionNumber\":3,\"questionId\":\"14\",\"matrix\":{\"row_2\":\"b\",\"row_1\":\"a\"}}]\",\"complete\":\"true\",\"courseID\":\"3\",\"lessonID\":\"9\",\"memberUUID\":\"E0107B75-5056-A81C-E350DAECD40B48B1\",\"quizID\":\"4\"}",
+        "signing_key": "496A9EBC1A9963F31FB09DB45B8821364E06CCA782FC253D2681F3B689DAB64B",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nPOST\nlms\nanswerQuiz\n44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A\nB7D460ED83414741A023FFDA71801E18B48D4BF647D8FD63AC668FCEBAA91165",
+        "signature": "2ED93D0280AC63F12C282931A3C42E1F1428F7AA24E56B45BFAA349F97504EC0"
+      }
+    },
+    {
+      "name": "patch, query and body",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "PATCH",
+        "component": "member",
+        "api_method": "updateMemberEmail",
+        "query": {
+          "memberuuid": "E0107B75-5056-A81C-E350DAECD40B48B1"
+        },
+        "body": {
+          "email": "j.doe+test@example.com"
+        },
+        "nonce": null
+      },
+      "expected": {
+        "query_wire": {
+          "memberuuid": "E0107B75-5056-A81C-E350DAECD40B48B1"
+        },
+        "body_wire": {
+          "email": "j.doe+test@example.com"
+        },
+        "query_string": "memberuuid=E0107B75-5056-A81C-E350DAECD40B48B1",
+        "body_json": "{\"email\":\"j.doe+test@example.com\"}",
+        "canonical_query": "{\"memberuuid\":\"E0107B75-5056-A81C-E350DAECD40B48B1\"}",
+        "canonical_body": "{\"email\":\"j.doe+test@example.com\"}",
+        "signing_key": "8C4FFF34546851E310C57E5A75F1588DE562549EFC8CBB1C65AA73C119399E35",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nPATCH\nmember\nupdateMemberEmail\nA7FDC4C8E24CC4455FEBA4E5A69000B1E45E83148800BE080108922ADEBC9F11\n4382BA59C1C1135B15B0DC7E8DE9933F27FFAB5AB12F3AAF687381FF608920AC",
+        "signature": "FA73BB4BFB5473AB8F5AD5A5335C1F0E7105FB679AECA0753398663F5743DCE2"
+      }
+    },
+    {
+      "name": "post with the nonce",
+      "input": {
+        "secret_key": "5F1C0FFEE0DDBA11DEADBEEF00C0FFEE11223344",
+        "timestamp": "2026-11-27T14:05:09",
+        "http_method": "POST",
+        "component": "cfmbb",
+        "api_method": "postMessage",
+        "query": {},
+        "body": {
+          "memberUUID": "E0107B75-5056-A81C-E350DAECD40B48B1",
+          "forumID": "1",
+          "threadID": "2",
+          "body": "<p>Hello, <b>world</b> &amp; all</p>"
+        },
+        "nonce": "fedcba9876543210"
+      },
+      "expected": {
+        "query_wire": {
+          "mgnonce": "fedcba9876543210"
+        },
+        "body_wire": {
+          "memberUUID": "E0107B75-5056-A81C-E350DAECD40B48B1",
+          "forumID": "1",
+          "threadID": "2",
+          "body": "<p>Hello, <b>world</b> &amp; all</p>"
+        },
+        "query_string": "mgnonce=fedcba9876543210",
+        "body_json": "{\"memberUUID\":\"E0107B75-5056-A81C-E350DAECD40B48B1\",\"forumID\":\"1\",\"threadID\":\"2\",\"body\":\"<p>Hello, <b>world</b> &amp; all</p>\"}",
+        "canonical_query": "{\"mgnonce\":\"fedcba9876543210\"}",
+        "canonical_body": "{\"body\":\"<p>Hello, <b>world</b> &amp; all</p>\",\"forumID\":\"1\",\"memberUUID\":\"E0107B75-5056-A81C-E350DAECD40B48B1\",\"threadID\":\"2\"}",
+        "signing_key": "D2CA715E3E3BFE12916D8DEBC31DBECFDDF2CD34369B31BB0E934ECB31A49A52",
+        "string_to_sign": "HMACSHA256\n2026-11-27T14:05:09\nPOST\ncfmbb\npostMessage\nFD0C97AF5087989FD3AC04D8CCFE2F4985BC259F507003CA3114A80DAC24A067\nF9CA381331A428A74BB6C41491A0DA8C42907F5FF336E59AECDA40669CBB611C",
+        "signature": "FF5E819E93FBC47549BD7925161727FE6BF62A468E8F69E64DD7A6C0ED457A17"
+      }
+    }
+  ]
+}

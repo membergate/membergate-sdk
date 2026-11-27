@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+node_modules/
+vendor/
+composer.lock
+cfml/tests/runconfig.cfm

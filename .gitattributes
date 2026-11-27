@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+
+# Composer's download of the PHP SDK leaves out everything that isn't PHP
+/python export-ignore
+/javascript export-ignore
+/cfml export-ignore
+/spec export-ignore
+/php/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
