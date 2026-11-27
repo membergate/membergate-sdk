@@ -103,13 +103,13 @@ component output="false" hint="The forum: forums, threads and messages, read and
      *   memberUUID (string, body, required): The member posting
      *   forumID (string, body, required): The forum the thread is in
      *   threadID (string, body, required): The thread to reply to
-     *   body (string, body, required): The message (HTML, held to the forum's
-     *     rules)
+     *   body (string, body, required): The message, as HTML. It is stored as
+     *     sent; the forum pages clean it when they show it.
      *   title (string, body, optional): A title for the message
      *
      * Attachments: upload each file with uploadAttachment first, then send
-     * attachment_1 .. attachment_5 (the original filename) with attachment_1_file
-     * .. attachment_5_file (the name uploadAttachment returned).
+     * attachment_1 .. attachment_6 (the original filename) with attachment_1_file
+     * .. attachment_6_file (the name uploadAttachment returned).
      *
      * Any other named arguments are sent too (in the body).
      * API: POST cfmbb.postMessage
@@ -118,7 +118,7 @@ component output="false" hint="The forum: forums, threads and messages, read and
             any memberUUID hint="(string, body, required) The member posting",
             any forumID hint="(string, body, required) The forum the thread is in",
             any threadID hint="(string, body, required) The thread to reply to",
-            any body hint="(string, body, required) The message (HTML, held to the forum's rules)",
+            any body hint="(string, body, required) The message, as HTML. It is stored as sent; the forum pages clean it when they show it.",
             any title hint="(string, body, optional) A title for the message") {
         return variables.mg.callApi(variables.DEFS["postMessage"], arguments);
     }
@@ -130,8 +130,8 @@ component output="false" hint="The forum: forums, threads and messages, read and
      *   memberUUID (string, body, required): The member posting
      *   forumID (string, body, required): The forum to start the thread in
      *   title (string, body, required): The thread title
-     *   body (string, body, required): The first message (HTML, held to the
-     *     forum's rules)
+     *   body (string, body, required): The message, as HTML. It is stored as
+     *     sent; the forum pages clean it when they show it.
      *
      * Attachments work as for postMessage.
      *
@@ -142,7 +142,7 @@ component output="false" hint="The forum: forums, threads and messages, read and
             any memberUUID hint="(string, body, required) The member posting",
             any forumID hint="(string, body, required) The forum to start the thread in",
             any title hint="(string, body, required) The thread title",
-            any body hint="(string, body, required) The first message (HTML, held to the forum's rules)") {
+            any body hint="(string, body, required) The message, as HTML. It is stored as sent; the forum pages clean it when they show it.") {
         return variables.mg.callApi(variables.DEFS["createThread"], arguments);
     }
 
@@ -153,8 +153,9 @@ component output="false" hint="The forum: forums, threads and messages, read and
      * Arguments:
      *   memberUUID (string, body, required): The member uploading
      *   data (string, body, required): The file, base64 encoded
-     *   filename (string, body, required): The original file name (jpg, jpeg,
-     *     png, gif, webp, pdf, doc, docx or zip)
+     *   filename (string, body, required): The original file name. Its type
+     *     must be one the site allows for forum attachments (by default gif,
+     *     jpg, jpeg, png, zip or pdf).
      *
      * Any other named arguments are sent too (in the body).
      * API: POST cfmbb.uploadAttachment
@@ -162,7 +163,7 @@ component output="false" hint="The forum: forums, threads and messages, read and
     public struct function uploadAttachment(
             any memberUUID hint="(string, body, required) The member uploading",
             any data hint="(string, body, required) The file, base64 encoded",
-            any filename hint="(string, body, required) The original file name (jpg, jpeg, png, gif, webp, pdf, doc, docx or zip)") {
+            any filename hint="(string, body, required) The original file name. Its type must be one the site allows for forum attachments (by default gif, jpg, jpeg, png, zip or pdf).") {
         return variables.mg.callApi(variables.DEFS["uploadAttachment"], arguments);
     }
 
@@ -220,7 +221,8 @@ component output="false" hint="The forum: forums, threads and messages, read and
      * Arguments:
      *   memberUUID (string, body, required): The member who posted it
      *   messageID (string, body, required): The message
-     *   body (string, body, required): The new message
+     *   body (string, body, required): The message, as HTML. It is stored as
+     *     sent; the forum pages clean it when they show it.
      *   title (string, body, optional): A new title
      *
      * Any other named arguments are sent too (in the body).
@@ -229,7 +231,7 @@ component output="false" hint="The forum: forums, threads and messages, read and
     public struct function editMessage(
             any memberUUID hint="(string, body, required) The member who posted it",
             any messageID hint="(string, body, required) The message",
-            any body hint="(string, body, required) The new message",
+            any body hint="(string, body, required) The message, as HTML. It is stored as sent; the forum pages clean it when they show it.",
             any title hint="(string, body, optional) A new title") {
         return variables.mg.callApi(variables.DEFS["editMessage"], arguments);
     }

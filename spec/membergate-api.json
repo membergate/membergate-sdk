@@ -1,7 +1,7 @@
 {
   "title": "Membergate API",
   "about": "The Membergate API: every method an app key can call, with its arguments. Each SDK's methods are generated from this file.",
-  "version": "2026.11.27",
+  "version": "1.0.1",
   "endpoint": "/api/request.cfm",
   "components": {
     "api": {
@@ -666,6 +666,7 @@
         "postMessage": {
           "http": "POST",
           "summary": "Replies to a thread as a member.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-postmessage",
           "args": [
             {
               "name": "memberUUID",
@@ -693,7 +694,7 @@
               "in": "body",
               "required": true,
               "type": "string",
-              "description": "The message (HTML, held to the forum's rules)"
+              "description": "The message, as HTML. It is stored as sent; the forum pages clean it when they show it."
             },
             {
               "name": "title",
@@ -703,11 +704,12 @@
               "description": "A title for the message"
             }
           ],
-          "notes": "Attachments: upload each file with uploadAttachment first, then send attachment_1 .. attachment_5 (the original filename) with attachment_1_file .. attachment_5_file (the name uploadAttachment returned)."
+          "notes": "Attachments: upload each file with uploadAttachment first, then send attachment_1 .. attachment_6 (the original filename) with attachment_1_file .. attachment_6_file (the name uploadAttachment returned)."
         },
         "createThread": {
           "http": "POST",
           "summary": "Starts a thread in a forum as a member.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-createthread",
           "args": [
             {
               "name": "memberUUID",
@@ -735,7 +737,7 @@
               "in": "body",
               "required": true,
               "type": "string",
-              "description": "The first message (HTML, held to the forum's rules)"
+              "description": "The message, as HTML. It is stored as sent; the forum pages clean it when they show it."
             }
           ],
           "notes": "Attachments work as for postMessage."
@@ -743,6 +745,7 @@
         "uploadAttachment": {
           "http": "POST",
           "summary": "Uploads a file for a forum message. Returns the stored file name to send with postMessage or createThread.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-uploadattachment",
           "args": [
             {
               "name": "memberUUID",
@@ -763,13 +766,14 @@
               "in": "body",
               "required": true,
               "type": "string",
-              "description": "The original file name (jpg, jpeg, png, gif, webp, pdf, doc, docx or zip)"
+              "description": "The original file name. Its type must be one the site allows for forum attachments (by default gif, jpg, jpeg, png, zip or pdf)."
             }
           ]
         },
         "markThreadRead": {
           "http": "POST",
           "summary": "Marks a thread read for a member.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-markthreadread",
           "args": [
             {
               "name": "memberUUID",
@@ -790,6 +794,7 @@
         "deleteMessage": {
           "http": "POST",
           "summary": "Deletes a member's own message.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-deletemessage",
           "args": [
             {
               "name": "memberUUID",
@@ -810,6 +815,7 @@
         "deleteThread": {
           "http": "POST",
           "summary": "Deletes a thread the member started.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-deletethread",
           "args": [
             {
               "name": "memberUUID",
@@ -830,6 +836,7 @@
         "editMessage": {
           "http": "PATCH",
           "summary": "Edits a member's own message.",
+          "docs": "https://www.membergate.com/api/docs/#cfmbb-editmessage",
           "args": [
             {
               "name": "memberUUID",
@@ -850,7 +857,7 @@
               "in": "body",
               "required": true,
               "type": "string",
-              "description": "The new message"
+              "description": "The message, as HTML. It is stored as sent; the forum pages clean it when they show it."
             },
             {
               "name": "title",
@@ -869,11 +876,13 @@
         "getSettings": {
           "http": "GET",
           "summary": "The site's names for the LMS's parts (course, lesson, quiz...), which each site can rename.",
+          "docs": "https://www.membergate.com/api/docs/#lms-getsettings",
           "args": []
         },
         "getCourses": {
           "http": "GET",
           "summary": "Courses for a member.",
+          "docs": "https://www.membergate.com/api/docs/#lms-getcourses",
           "args": [
             {
               "name": "memberUUID",
@@ -887,13 +896,14 @@
               "in": "query",
               "required": true,
               "type": "string",
-              "description": "\"mine\" for the courses the member is taking, otherwise every course they can see"
+              "description": "\"mine\" for the courses the member can start now (not ones already in progress, except finished ones they may retake); anything else for every course they can see"
             }
           ]
         },
         "getCourse": {
           "http": "GET",
           "summary": "A course's outline, in sections, with the member's progress against each lesson.",
+          "docs": "https://www.membergate.com/api/docs/#lms-getcourse",
           "args": [
             {
               "name": "memberUUID",
@@ -920,7 +930,8 @@
         },
         "getQuiz": {
           "http": "GET",
-          "summary": "A quiz with its questions and answers, and the member's attempt in progress. Correct answers are never sent.",
+          "summary": "A quiz with its questions and answers, and the member's attempt. It starts the attempt (enrolling the member if need be), so call it when the member opens the quiz. Correct answers are sent only for a finished attempt on a quiz set to show them.",
+          "docs": "https://www.membergate.com/api/docs/#lms-getquiz",
           "args": [
             {
               "name": "memberUUID",
@@ -954,7 +965,8 @@
         },
         "completeLesson": {
           "http": "POST",
-          "summary": "Marks a lesson complete for a member.",
+          "summary": "Marks a lesson complete for a member: one they can open now (not locked, and a preview lesson if they only preview the course) that completes on viewing or on clicking Next. A quiz, survey or assessment lesson completes through answerQuiz.",
+          "docs": "https://www.membergate.com/api/docs/#lms-completelesson",
           "args": [
             {
               "name": "memberUUID",
@@ -981,7 +993,8 @@
         },
         "answerQuiz": {
           "http": "POST",
-          "summary": "Answers one or more quiz questions and returns the graded attempt.",
+          "summary": "Answers one or more quiz questions and returns the graded attempt. A finished attempt takes no more answers.",
+          "docs": "https://www.membergate.com/api/docs/#lms-answerquiz",
           "args": [
             {
               "name": "memberUUID",
@@ -1023,7 +1036,7 @@
               "in": "body",
               "required": false,
               "type": "boolean",
-              "description": "TRUE to finish the attempt"
+              "description": "TRUE to finish the attempt; refused while a required question is unanswered"
             }
           ],
           "notes": "Needs a site on the 2027 update: older sites only take answers as a raw array, which cannot be signed reliably."
@@ -1031,6 +1044,7 @@
         "retakeQuiz": {
           "http": "POST",
           "summary": "Archives the member's attempt and starts a new one.",
+          "docs": "https://www.membergate.com/api/docs/#lms-retakequiz",
           "args": [
             {
               "name": "memberUUID",
@@ -1070,6 +1084,7 @@
         "getAppNav": {
           "http": "GET",
           "summary": "The site's app menu, filtered for the member.",
+          "docs": "https://www.membergate.com/api/docs/#app-getappnav",
           "args": [
             {
               "name": "memberUUID",
@@ -1083,6 +1098,7 @@
         "getDepartmentContent": {
           "http": "GET",
           "summary": "A page of a department's articles, as the site's own department page shows them.",
+          "docs": "https://www.membergate.com/api/docs/#app-getdepartmentcontent",
           "args": [
             {
               "name": "memberUUID",

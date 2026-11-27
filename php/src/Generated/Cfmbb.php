@@ -104,17 +104,18 @@ final class Cfmbb extends Component
      *   memberUUID (string, body, required): The member posting
      *   forumID (string, body, required): The forum the thread is in
      *   threadID (string, body, required): The thread to reply to
-     *   body (string, body, required): The message (HTML, held to the
-     *     forum's rules)
+     *   body (string, body, required): The message, as HTML. It is stored as
+     *     sent; the forum pages clean it when they show it.
      *   title (string, body, optional): A title for the message
      *
      * Attachments: upload each file with uploadAttachment first, then send
-     * attachment_1 .. attachment_5 (the original filename) with
-     * attachment_1_file .. attachment_5_file (the name uploadAttachment
+     * attachment_1 .. attachment_6 (the original filename) with
+     * attachment_1_file .. attachment_6_file (the name uploadAttachment
      * returned).
      *
      * Any other keys are sent too (in the body).
      * API: POST cfmbb.postMessage
+     * Docs: https://www.membergate.com/api/docs/#cfmbb-postmessage
      *
      * @param array{memberUUID: string|int|float, forumID: string|int|float, threadID: string|int|float, body: string|int|float, title?: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -132,13 +133,14 @@ final class Cfmbb extends Component
      *   memberUUID (string, body, required): The member posting
      *   forumID (string, body, required): The forum to start the thread in
      *   title (string, body, required): The thread title
-     *   body (string, body, required): The first message (HTML, held to the
-     *     forum's rules)
+     *   body (string, body, required): The message, as HTML. It is stored as
+     *     sent; the forum pages clean it when they show it.
      *
      * Attachments work as for postMessage.
      *
      * Any other keys are sent too (in the body).
      * API: POST cfmbb.createThread
+     * Docs: https://www.membergate.com/api/docs/#cfmbb-createthread
      *
      * @param array{memberUUID: string|int|float, forumID: string|int|float, title: string|int|float, body: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -156,11 +158,13 @@ final class Cfmbb extends Component
      * Arguments:
      *   memberUUID (string, body, required): The member uploading
      *   data (string, body, required): The file, base64 encoded
-     *   filename (string, body, required): The original file name (jpg,
-     *     jpeg, png, gif, webp, pdf, doc, docx or zip)
+     *   filename (string, body, required): The original file name. Its type
+     *     must be one the site allows for forum attachments (by default gif,
+     *     jpg, jpeg, png, zip or pdf).
      *
      * Any other keys are sent too (in the body).
      * API: POST cfmbb.uploadAttachment
+     * Docs: https://www.membergate.com/api/docs/#cfmbb-uploadattachment
      *
      * @param array{memberUUID: string|int|float, data: string|int|float, filename: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -180,6 +184,7 @@ final class Cfmbb extends Component
      *
      * Any other keys are sent too (in the body).
      * API: POST cfmbb.markThreadRead
+     * Docs: https://www.membergate.com/api/docs/#cfmbb-markthreadread
      *
      * @param array{memberUUID: string|int|float, threadID: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -199,6 +204,7 @@ final class Cfmbb extends Component
      *
      * Any other keys are sent too (in the body).
      * API: POST cfmbb.deleteMessage
+     * Docs: https://www.membergate.com/api/docs/#cfmbb-deletemessage
      *
      * @param array{memberUUID: string|int|float, messageID: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -218,6 +224,7 @@ final class Cfmbb extends Component
      *
      * Any other keys are sent too (in the body).
      * API: POST cfmbb.deleteThread
+     * Docs: https://www.membergate.com/api/docs/#cfmbb-deletethread
      *
      * @param array{memberUUID: string|int|float, threadID: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -234,11 +241,13 @@ final class Cfmbb extends Component
      * Arguments:
      *   memberUUID (string, body, required): The member who posted it
      *   messageID (string, body, required): The message
-     *   body (string, body, required): The new message
+     *   body (string, body, required): The message, as HTML. It is stored as
+     *     sent; the forum pages clean it when they show it.
      *   title (string, body, optional): A new title
      *
      * Any other keys are sent too (in the body).
      * API: PATCH cfmbb.editMessage
+     * Docs: https://www.membergate.com/api/docs/#cfmbb-editmessage
      *
      * @param array{memberUUID: string|int|float, messageID: string|int|float, body: string|int|float, title?: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)

@@ -51,15 +51,16 @@ component output="false" hint="Courses, lessons and quizzes, for a member." {
      *
      * Arguments:
      *   memberUUID (string, query, required): The member
-     *   filter (string, query, required): "mine" for the courses the member is
-     *     taking, otherwise every course they can see
+     *   filter (string, query, required): "mine" for the courses the member
+     *     can start now (not ones already in progress, except finished ones they
+     *     may retake); anything else for every course they can see
      *
      * Any other named arguments are sent too (in the query).
      * API: GET lms.getCourses
      */
     public struct function getCourses(
             any memberUUID hint="(string, query, required) The member",
-            any filter hint="(string, query, required) ""mine"" for the courses the member is taking, otherwise every course they can see") {
+            any filter hint="(string, query, required) ""mine"" for the courses the member can start now (not ones already in progress, except finished ones they may retake); anything else for every course they can see") {
         return variables.mg.callApi(variables.DEFS["getCourses"], arguments);
     }
 
@@ -84,8 +85,10 @@ component output="false" hint="Courses, lessons and quizzes, for a member." {
     }
 
     /**
-     * A quiz with its questions and answers, and the member's attempt in progress.
-     * Correct answers are never sent.
+     * A quiz with its questions and answers, and the member's attempt. It starts
+     * the attempt (enrolling the member if need be), so call it when the member
+     * opens the quiz. Correct answers are sent only for a finished attempt on a
+     * quiz set to show them.
      *
      * Arguments:
      *   memberUUID (string, query, required): The member
@@ -105,7 +108,10 @@ component output="false" hint="Courses, lessons and quizzes, for a member." {
     }
 
     /**
-     * Marks a lesson complete for a member.
+     * Marks a lesson complete for a member: one they can open now (not locked, and
+     * a preview lesson if they only preview the course) that completes on viewing
+     * or on clicking Next. A quiz, survey or assessment lesson completes through
+     * answerQuiz.
      *
      * Arguments:
      *   memberUUID (string, body, required): The member
@@ -123,7 +129,8 @@ component output="false" hint="Courses, lessons and quizzes, for a member." {
     }
 
     /**
-     * Answers one or more quiz questions and returns the graded attempt.
+     * Answers one or more quiz questions and returns the graded attempt. A
+     * finished attempt takes no more answers.
      *
      * Arguments:
      *   memberUUID (string, body, required): The member
@@ -133,7 +140,8 @@ component output="false" hint="Courses, lessons and quizzes, for a member." {
      *   answers (json, body, required): An array of answers: {questionNumber,
      *     questionId} with one of value, answerIds (array) or matrix (object of
      *     row id -> answer). Sent as a JSON string.
-     *   complete (boolean, body, optional): TRUE to finish the attempt
+     *   complete (boolean, body, optional): TRUE to finish the attempt;
+     *     refused while a required question is unanswered
      *
      * Needs a site on the 2027 update: older sites only take answers as a raw
      * array, which cannot be signed reliably.
@@ -147,7 +155,7 @@ component output="false" hint="Courses, lessons and quizzes, for a member." {
             any lessonID hint="(string, body, required) The lesson",
             any quizID hint="(string, body, required) The quiz",
             any answers hint="(json, body, required) An array of answers: {questionNumber, questionId} with one of value, answerIds (array) or matrix (object of row id -> answer). Sent as a JSON string.",
-            any complete hint="(boolean, body, optional) TRUE to finish the attempt") {
+            any complete hint="(boolean, body, optional) TRUE to finish the attempt; refused while a required question is unanswered") {
         return variables.mg.callApi(variables.DEFS["answerQuiz"], arguments);
     }
 

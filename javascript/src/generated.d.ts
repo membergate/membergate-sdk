@@ -554,7 +554,8 @@ export interface CfmbbPostMessageArgs {
    */
   threadID: string | number;
   /**
-   * string (body, required): The message (HTML, held to the forum's rules)
+   * string (body, required): The message, as HTML. It is stored as sent;
+   * the forum pages clean it when they show it.
    */
   body: string | number;
   /**
@@ -582,8 +583,8 @@ export interface CfmbbCreateThreadArgs {
    */
   title: string | number;
   /**
-   * string (body, required): The first message (HTML, held to the forum's
-   * rules)
+   * string (body, required): The message, as HTML. It is stored as sent;
+   * the forum pages clean it when they show it.
    */
   body: string | number;
   [extra: string]: unknown;
@@ -603,8 +604,9 @@ export interface CfmbbUploadAttachmentArgs {
    */
   data: string | number;
   /**
-   * string (body, required): The original file name (jpg, jpeg, png, gif,
-   * webp, pdf, doc, docx or zip)
+   * string (body, required): The original file name. Its type must be one
+   * the site allows for forum attachments (by default gif, jpg, jpeg, png,
+   * zip or pdf).
    */
   filename: string | number;
   [extra: string]: unknown;
@@ -672,7 +674,8 @@ export interface CfmbbEditMessageArgs {
    */
   messageID: string | number;
   /**
-   * string (body, required): The new message
+   * string (body, required): The message, as HTML. It is stored as sent;
+   * the forum pages clean it when they show it.
    */
   body: string | number;
   /**
@@ -700,8 +703,9 @@ export interface LmsGetCoursesArgs {
    */
   memberUUID: string | number;
   /**
-   * string (query, required): "mine" for the courses the member is taking,
-   * otherwise every course they can see
+   * string (query, required): "mine" for the courses the member can start
+   * now (not ones already in progress, except finished ones they may
+   * retake); anything else for every course they can see
    */
   filter: string | number;
   [extra: string]: unknown;
@@ -799,7 +803,8 @@ export interface LmsAnswerQuizArgs {
    */
   answers: unknown;
   /**
-   * boolean (body, optional): TRUE to finish the attempt
+   * boolean (body, optional): TRUE to finish the attempt; refused while a
+   * required question is unanswered
    */
   complete?: boolean | string;
   [extra: string]: unknown;
@@ -1104,8 +1109,8 @@ export declare class CfmbbComponent extends Component {
    * Replies to a thread as a member.
    *
    * Attachments: upload each file with uploadAttachment first, then send
-   * attachment_1 .. attachment_5 (the original filename) with attachment_1_file
-   * .. attachment_5_file (the name uploadAttachment returned).
+   * attachment_1 .. attachment_6 (the original filename) with attachment_1_file
+   * .. attachment_6_file (the name uploadAttachment returned).
    *
    * Any other keys are sent too (in the body).
    * API: POST cfmbb.postMessage
@@ -1186,22 +1191,28 @@ export declare class LmsComponent extends Component {
    */
   getCourse(args: LmsGetCourseArgs): Promise<MembergateResponse>;
   /**
-   * A quiz with its questions and answers, and the member's attempt in progress.
-   * Correct answers are never sent.
+   * A quiz with its questions and answers, and the member's attempt. It starts
+   * the attempt (enrolling the member if need be), so call it when the member
+   * opens the quiz. Correct answers are sent only for a finished attempt on a
+   * quiz set to show them.
    *
    * Any other keys are sent too (in the query).
    * API: GET lms.getQuiz
    */
   getQuiz(args: LmsGetQuizArgs): Promise<MembergateResponse>;
   /**
-   * Marks a lesson complete for a member.
+   * Marks a lesson complete for a member: one they can open now (not locked, and
+   * a preview lesson if they only preview the course) that completes on viewing
+   * or on clicking Next. A quiz, survey or assessment lesson completes through
+   * answerQuiz.
    *
    * Any other keys are sent too (in the body).
    * API: POST lms.completeLesson
    */
   completeLesson(args: LmsCompleteLessonArgs): Promise<MembergateResponse>;
   /**
-   * Answers one or more quiz questions and returns the graded attempt.
+   * Answers one or more quiz questions and returns the graded attempt. A
+   * finished attempt takes no more answers.
    *
    * Needs a site on the 2027 update: older sites only take answers as a raw
    * array, which cannot be signed reliably.

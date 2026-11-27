@@ -1,6 +1,6 @@
 {
   "name": "@membergate/api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Membergate API client: signed calls to a Membergate site's API, with TypeScript types.",
   "type": "module",
   "main": "./src/index.js",

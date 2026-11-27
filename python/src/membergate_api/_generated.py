@@ -446,13 +446,13 @@ class Cfmbb(_Component):
         memberUUID (string, body, required): The member posting
         forumID (string, body, required): The forum the thread is in
         threadID (string, body, required): The thread to reply to
-        body (string, body, required): The message (HTML, held to the forum's
-            rules)
+        body (string, body, required): The message, as HTML. It is stored as
+            sent; the forum pages clean it when they show it.
         title (string, body, optional): A title for the message
 
         Attachments: upload each file with uploadAttachment first, then send
-        attachment_1 .. attachment_5 (the original filename) with attachment_1_file
-        .. attachment_5_file (the name uploadAttachment returned).
+        attachment_1 .. attachment_6 (the original filename) with attachment_1_file
+        .. attachment_6_file (the name uploadAttachment returned).
 
         Any other keyword arguments are sent too (in the body).
         API: POST cfmbb.postMessage
@@ -466,8 +466,8 @@ class Cfmbb(_Component):
         memberUUID (string, body, required): The member posting
         forumID (string, body, required): The forum to start the thread in
         title (string, body, required): The thread title
-        body (string, body, required): The first message (HTML, held to the
-            forum's rules)
+        body (string, body, required): The message, as HTML. It is stored as
+            sent; the forum pages clean it when they show it.
 
         Attachments work as for postMessage.
 
@@ -483,8 +483,9 @@ class Cfmbb(_Component):
         Arguments:
         memberUUID (string, body, required): The member uploading
         data (string, body, required): The file, base64 encoded
-        filename (string, body, required): The original file name (jpg, jpeg,
-            png, gif, webp, pdf, doc, docx or zip)
+        filename (string, body, required): The original file name. Its type must
+            be one the site allows for forum attachments (by default gif, jpg, jpeg,
+            png, zip or pdf).
 
         Any other keyword arguments are sent too (in the body).
         API: POST cfmbb.uploadAttachment
@@ -533,7 +534,8 @@ class Cfmbb(_Component):
         Arguments:
         memberUUID (string, body, required): The member who posted it
         messageID (string, body, required): The message
-        body (string, body, required): The new message
+        body (string, body, required): The message, as HTML. It is stored as
+            sent; the forum pages clean it when they show it.
         title (string, body, optional): A new title
 
         Any other keyword arguments are sent too (in the body).
@@ -559,8 +561,9 @@ class Lms(_Component):
 
         Arguments:
         memberUUID (string, query, required): The member
-        filter (string, query, required): "mine" for the courses the member is
-            taking, otherwise every course they can see
+        filter (string, query, required): "mine" for the courses the member can
+            start now (not ones already in progress, except finished ones they may
+            retake); anything else for every course they can see
 
         Any other keyword arguments are sent too (in the query).
         API: GET lms.getCourses
@@ -583,8 +586,10 @@ class Lms(_Component):
         return call(self._client, 'lms.getCourse', {'memberUUID': memberUUID, 'courseID': courseID, 'start': start}, extra)
 
     def get_quiz(self, *, memberUUID, courseID, lessonID, quizID, **extra):
-        """A quiz with its questions and answers, and the member's attempt in progress.
-        Correct answers are never sent.
+        """A quiz with its questions and answers, and the member's attempt. It starts
+        the attempt (enrolling the member if need be), so call it when the member
+        opens the quiz. Correct answers are sent only for a finished attempt on a
+        quiz set to show them.
 
         Arguments:
         memberUUID (string, query, required): The member
@@ -598,7 +603,10 @@ class Lms(_Component):
         return call(self._client, 'lms.getQuiz', {'memberUUID': memberUUID, 'courseID': courseID, 'lessonID': lessonID, 'quizID': quizID}, extra)
 
     def complete_lesson(self, *, memberUUID, courseID, lessonID, **extra):
-        """Marks a lesson complete for a member.
+        """Marks a lesson complete for a member: one they can open now (not locked, and
+        a preview lesson if they only preview the course) that completes on viewing
+        or on clicking Next. A quiz, survey or assessment lesson completes through
+        answerQuiz.
 
         Arguments:
         memberUUID (string, body, required): The member
@@ -611,7 +619,8 @@ class Lms(_Component):
         return call(self._client, 'lms.completeLesson', {'memberUUID': memberUUID, 'courseID': courseID, 'lessonID': lessonID}, extra)
 
     def answer_quiz(self, *, memberUUID, courseID, lessonID, quizID, answers, complete=None, **extra):
-        """Answers one or more quiz questions and returns the graded attempt.
+        """Answers one or more quiz questions and returns the graded attempt. A
+        finished attempt takes no more answers.
 
         Arguments:
         memberUUID (string, body, required): The member
@@ -621,7 +630,8 @@ class Lms(_Component):
         answers (json, body, required): An array of answers: {questionNumber,
             questionId} with one of value, answerIds (array) or matrix (object of
             row id -> answer). Sent as a JSON string.
-        complete (boolean, body, optional): TRUE to finish the attempt
+        complete (boolean, body, optional): TRUE to finish the attempt; refused
+            while a required question is unanswered
 
         Needs a site on the 2027 update: older sites only take answers as a raw
         array, which cannot be signed reliably.

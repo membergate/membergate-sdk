@@ -22,7 +22,7 @@ import { METHODS, COMPONENTS } from './generated.js';
 
 export { MembergateArgumentError };
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 const USER_AGENT = 'membergate-api-javascript/' + VERSION;
 const HTTP_METHODS = ['GET', 'POST', 'PATCH'];
 

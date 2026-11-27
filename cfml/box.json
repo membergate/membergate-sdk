@@ -1,7 +1,7 @@
 {
     "name": "Membergate API",
     "slug": "membergate-api",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "type": "modules",
     "packageDirectory": "membergate",
     "shortDescription": "Client for the Membergate API: signed requests, every API method, hosted sign-in helpers.",

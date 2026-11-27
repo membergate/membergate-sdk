@@ -33,6 +33,7 @@ final class App extends Component
      *
      * Any other keys are sent too (in the query).
      * API: GET app.getAppNav
+     * Docs: https://www.membergate.com/api/docs/#app-getappnav
      *
      * @param array{memberUUID: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -54,6 +55,7 @@ final class App extends Component
      *
      * Any other keys are sent too (in the query).
      * API: GET app.getDepartmentContent
+     * Docs: https://www.membergate.com/api/docs/#app-getdepartmentcontent
      *
      * @param array{memberUUID: string|int|float, department: string|int|float, page: int|string, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)

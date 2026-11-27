@@ -20,7 +20,7 @@
  */
 component output="false" {
 
-    this.VERSION = "1.0.0";
+    this.VERSION = "1.0.1";
 
     /**
      * siteUrl: the site's address, https only.  timeout: seconds.  nonce: add a

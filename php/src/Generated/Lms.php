@@ -36,6 +36,7 @@ final class Lms extends Component
      *
      * Any other keys are sent too (in the query).
      * API: GET lms.getSettings
+     * Docs: https://www.membergate.com/api/docs/#lms-getsettings
      *
      * @param array{...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -52,10 +53,12 @@ final class Lms extends Component
      * Arguments:
      *   memberUUID (string, query, required): The member
      *   filter (string, query, required): "mine" for the courses the member
-     *     is taking, otherwise every course they can see
+     *     can start now (not ones already in progress, except finished ones
+     *     they may retake); anything else for every course they can see
      *
      * Any other keys are sent too (in the query).
      * API: GET lms.getCourses
+     * Docs: https://www.membergate.com/api/docs/#lms-getcourses
      *
      * @param array{memberUUID: string|int|float, filter: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -78,6 +81,7 @@ final class Lms extends Component
      *
      * Any other keys are sent too (in the query).
      * API: GET lms.getCourse
+     * Docs: https://www.membergate.com/api/docs/#lms-getcourse
      *
      * @param array{memberUUID: string|int|float, courseID: string|int|float, start: bool|string, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -89,8 +93,10 @@ final class Lms extends Component
     }
 
     /**
-     * A quiz with its questions and answers, and the member's attempt in
-     * progress. Correct answers are never sent.
+     * A quiz with its questions and answers, and the member's attempt. It
+     * starts the attempt (enrolling the member if need be), so call it when
+     * the member opens the quiz. Correct answers are sent only for a finished
+     * attempt on a quiz set to show them.
      *
      * Arguments:
      *   memberUUID (string, query, required): The member
@@ -100,6 +106,7 @@ final class Lms extends Component
      *
      * Any other keys are sent too (in the query).
      * API: GET lms.getQuiz
+     * Docs: https://www.membergate.com/api/docs/#lms-getquiz
      *
      * @param array{memberUUID: string|int|float, courseID: string|int|float, lessonID: string|int|float, quizID: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -111,7 +118,10 @@ final class Lms extends Component
     }
 
     /**
-     * Marks a lesson complete for a member.
+     * Marks a lesson complete for a member: one they can open now (not locked,
+     * and a preview lesson if they only preview the course) that completes on
+     * viewing or on clicking Next. A quiz, survey or assessment lesson
+     * completes through answerQuiz.
      *
      * Arguments:
      *   memberUUID (string, body, required): The member
@@ -120,6 +130,7 @@ final class Lms extends Component
      *
      * Any other keys are sent too (in the body).
      * API: POST lms.completeLesson
+     * Docs: https://www.membergate.com/api/docs/#lms-completelesson
      *
      * @param array{memberUUID: string|int|float, courseID: string|int|float, lessonID: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -131,7 +142,8 @@ final class Lms extends Component
     }
 
     /**
-     * Answers one or more quiz questions and returns the graded attempt.
+     * Answers one or more quiz questions and returns the graded attempt. A
+     * finished attempt takes no more answers.
      *
      * Arguments:
      *   memberUUID (string, body, required): The member
@@ -141,13 +153,15 @@ final class Lms extends Component
      *   answers (json, body, required): An array of answers:
      *     {questionNumber, questionId} with one of value, answerIds (array) or
      *     matrix (object of row id -> answer). Sent as a JSON string.
-     *   complete (boolean, body, optional): TRUE to finish the attempt
+     *   complete (boolean, body, optional): TRUE to finish the attempt;
+     *     refused while a required question is unanswered
      *
      * Needs a site on the 2027 update: older sites only take answers as a raw
      * array, which cannot be signed reliably.
      *
      * Any other keys are sent too (in the body).
      * API: POST lms.answerQuiz
+     * Docs: https://www.membergate.com/api/docs/#lms-answerquiz
      *
      * @param array{memberUUID: string|int|float, courseID: string|int|float, lessonID: string|int|float, quizID: string|int|float, answers: mixed, complete?: bool|string, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
@@ -169,6 +183,7 @@ final class Lms extends Component
      *
      * Any other keys are sent too (in the body).
      * API: POST lms.retakeQuiz
+     * Docs: https://www.membergate.com/api/docs/#lms-retakequiz
      *
      * @param array{memberUUID: string|int|float, courseID: string|int|float, lessonID: string|int|float, quizID: string|int|float, ...} $args
      * @throws ArgumentException when an argument is missing or of the wrong type (nothing is sent)
